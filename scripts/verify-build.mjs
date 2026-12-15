@@ -19,10 +19,10 @@ const decode = text => text.replace(/&(amp|lt|gt|quot|#39|#x27);/g, (_, entity) 
 const home = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 assert.match(home, /Chic Programming Language/);
 const macosDownload = 'https://github.com/Mapasoft/chic-release/releases/download/nightly/macos/chic-macos-arm64.zip';
-const macosRelease = 'https://github.com/Mapasoft/chic-release/releases/tag/nightly/macos';
+const chicChangelog = 'https://github.com/Mapasoft/chic-release/blob/main/CHANGELOG.md';
 assert.ok(home.includes(`href="${macosDownload}"`), 'Missing permanent macOS download link');
-assert.ok(home.includes(`href="${macosRelease}"`), 'Missing macOS release details link');
-assert.match(home, />\s*Release notes\s*<\/a>/);
+assert.ok(home.includes(`href="${chicChangelog}"`), 'Missing Chic changelog link');
+assert.match(home, />\s*Changelog\s*<\/a>/);
 assert.match(home, /Download for macOS/);
 assert.match(home, /Nightly build · Apple Silicon · macOS 15 or later/);
 assert.doesNotMatch(home, /Downloads are not yet available/);
@@ -77,7 +77,7 @@ for (const collection of collections) {
     assert.doesNotMatch(html, /github|playground|open source|\/Users\//i);
   }
 }
-assert.doesNotMatch(home.replaceAll(macosDownload, '').replaceAll(macosRelease, ''), /github|playground|open source|\.\/chic compile/i);
+assert.doesNotMatch(home.replaceAll(macosDownload, '').replaceAll(chicChangelog, ''), /github|playground|open source|\.\/chic compile/i);
 assert.match(home, /href="mailto:admin@chic-lang.org"/);
 assert.doesNotMatch(home, /Contact Martin/);
 const homeText = decode(home.replace(/<[^>]*>/g, ''));
