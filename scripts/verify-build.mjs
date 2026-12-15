@@ -22,6 +22,7 @@ const macosDownload = 'https://github.com/Mapasoft/chic-release/releases/downloa
 const macosRelease = 'https://github.com/Mapasoft/chic-release/releases/tag/nightly/macos';
 assert.ok(home.includes(`href="${macosDownload}"`), 'Missing permanent macOS download link');
 assert.ok(home.includes(`href="${macosRelease}"`), 'Missing macOS release details link');
+assert.match(home, />\s*Release notes\s*<\/a>/);
 assert.match(home, /Download for macOS/);
 assert.match(home, /Nightly build · Apple Silicon · macOS 15 or later/);
 assert.doesNotMatch(home, /Downloads are not yet available/);
